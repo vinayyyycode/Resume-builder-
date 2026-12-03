@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Resume Builder</title>
+
+<!-- Connect CSS -->
+ <link rel="stylesheet" href="Resume.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Poppins:wght@400;600;700&family=Lato:wght@400;700&family=Merriweather:wght@400;700&family=Playfair+Display:wght@400;700&family=Space+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="toolbar">
+    <div class="brand"><span class="logo" aria-hidden="true"></span><h1>Resume Studio</h1></div>
+    <p id="status" class="status" role="status" aria-live="polite">Tip: in the print dialog choose Save as PDF and turn off Headers and footers.</p>
+    <div class="actions">
+      <button id="sample" type="button">Sample</button>
+      <button id="export" type="button" class="primary">Export to PDF</button>
+    </div>
+  </header>
+
+  <section class="options" aria-label="Design options">
+    <div class="opt"><span id="tpl-label">Template</span><div id="templates" class="tpls" role="radiogroup" aria-labelledby="tpl-label"></div></div>
+    <div class="opt"><label for="font">Font</label><select id="font"></select></div>
+    <div class="opt"><span id="clr-label">Colour</span><div id="swatches" class="swatches" role="radiogroup" aria-labelledby="clr-label"></div><input id="custom" type="color" aria-label="Custom colour"></div>
+    <div class="opt"><label for="size">Size</label><select id="size"><option value="9.5pt">Compact</option><option value="10.5pt">Normal</option><option value="11.5pt">Large</option></select></div>
+  </section>
+
+  <main class="split">
+    <section class="pane editor">
+      <label for="md">Markdown <span class="meta" id="engine"></span></label>
+      <textarea id="md" spellcheck="false"></textarea>
+    </section>
+    <section class="pane preview" aria-label="Resume preview">
+      <article id="paper" class="paper"></article>
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js"></script>
+  <script src="Resume.js"></script>
+</body>
+</html>
